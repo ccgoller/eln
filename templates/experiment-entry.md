@@ -1,42 +1,44 @@
-# Experiment Entry
+# Experiment Entry: [Short Descriptive Title]
 
 **Date:** YYYY-MM-DD  
 **Experimenter:** [Your Name]  
-**Project:** [Project / Course Name]  
-**Entry #:** [Sequential number or ID]
+**Lab Partner(s):** [Partner Name(s), or N/A]  
+**Course / Project:** [Course Code or Project Name]  
+**Entry / Sample ID:** [Sequential # or Isolate/Sample ID]  
 
 ---
 
 ## Objective
 
-_What are you trying to accomplish or test in this experiment? One to three sentences._
+_What are you trying to accomplish or test in this session? Write 1–3 clear sentences._
 
 ---
 
 ## Hypothesis
 
-_What do you predict will happen, and why? (Skip if this is an exploratory or routine procedure.)_
+_What do you predict will happen, and why? (Write "Exploratory / routine procedure" if a formal hypothesis does not apply.)_
 
 ---
 
-## Materials and Reagents
+## Materials, Reagents, and Equipment
 
-| Item | Lot # / Version | Quantity / Concentration | Source |
-|------|----------------|--------------------------|--------|
+_List key reagents, biological materials, kits, and instruments with exact concentrations, lot numbers, or settings._
+
+| Item | Lot # / Version | Quantity / Concentration | Source / Instrument Settings |
+| :--- | :--- | :--- | :--- |
 | | | | |
 | | | | |
-
-_List all reagents, chemicals, biological materials, and major equipment used._
 
 ---
 
 ## Protocol
 
-_Reference a saved protocol if one exists:_  
-See [Protocol: ](../protocols/).  
-Deviations from protocol: _none / describe any changes_
+_Link to a saved protocol in `protocols/` if one exists:_  
+See [Protocol Name](../protocols/protocol-name.md).
 
-_Or write out the steps if this is a new or one-off procedure:_
+**Deviations from standard protocol:** _None — or describe every change and why it was made._
+
+_If this is a new or one-off procedure, list numbered steps below:_
 
 1. 
 2. 
@@ -46,35 +48,36 @@ _Or write out the steps if this is a new or one-off procedure:_
 
 ## Observations and Raw Data
 
-_Record what you observe as you work. Include:_
-- _Timestamps for time-sensitive steps_
-- _Instrument readings_
-- _Visual observations (color changes, precipitates, growth, etc.)_
-- _Any unexpected events_
+_Record real-time observations as you work: timestamps, instrument readings, visual changes (color, turbidity, colonies, precipitates), and unexpected events._
 
-| Time | Observation |
-|------|-------------|
-| | |
+| Time | Step / Condition | Observation |
+| :--- | :--- | :--- |
+| | | |
+| | | |
 
-Raw data files: `../data/YYYY-MM-DD_description.ext`
+**Raw data files (stored in `data/`):**
+- `[Description of dataset](../data/YYYY-MM-DD_dataset.csv)`
 
 ---
 
 ## Results
 
-_Summarize the key quantitative and qualitative outcomes. Reference tables, figures, or data files as needed._
+_Summarize key quantitative and qualitative outcomes. Reference tables, processed figures, or data files stored in `data/`._
 
-![Description of figure](../data/YYYY-MM-DD_figure.png)
+<!--
+To embed an image stored in data/, remove the comment tags and replace the alt text and path:
+![Descriptive alt text explaining what the figure shows](../data/YYYY-MM-DD_figure.png)
+-->
 
 ---
 
 ## Discussion
 
-_Interpret your results:_
-- _Did the experiment achieve the objective?_
-- _Was your hypothesis supported or refuted?_
-- _What could explain unexpected results?_
-- _What would you do differently next time?_
+_Interpret your results concisely:_
+- **Objective check:** Did the experiment achieve its objective?
+- **Hypothesis check:** Was your hypothesis supported, refuted, or inconclusive?
+- **Troubleshooting:** What might explain unexpected results or sources of error?
+- **Improvements:** What would you adjust next time?
 
 ---
 
@@ -87,6 +90,13 @@ _Interpret your results:_
 
 ## References
 
-_Cite any protocols, papers, or previous entries you relied on._
+_Cite protocols, papers, or previous notebook entries you relied on (for example, `[2026-03-10 Initial PCR](2026-03-10_pcr-initial.md)`)._
 
---- 
+---
+
+## Pre-Commit Self-Check
+
+- [ ] File is saved in `experiments/` using the course naming convention (e.g., `YYYY-MM-DD_short-title.md`).
+- [ ] Raw data files and figures are added to `data/` and linked with valid relative paths.
+- [ ] Every embedded image includes meaningful alt text.
+- [ ] Changes are committed with a descriptive message and pushed to GitHub.

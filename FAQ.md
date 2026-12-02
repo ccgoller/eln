@@ -1,6 +1,8 @@
-# ❓ Frequently Asked Questions
+[Home](README.md) / **Frequently Asked Questions**
 
-Answers to common questions and troubleshooting tips for students and instructors using the GitHub-based Electronic Lab Notebook (ELN).
+# Frequently Asked Questions (FAQ)
+
+Quick answers and step-by-step troubleshooting for students, teaching assistants, and instructors using a GitHub-based Electronic Lab Notebook (ELN).
 
 ---
 
@@ -8,9 +10,9 @@ Answers to common questions and troubleshooting tips for students and instructor
 
 - [General](#general)
 - [GitHub Account and Access](#github-account-and-access)
-- [Git Setup and Configuration](#git-setup-and-configuration)
-- [Committing, Pushing, and Syncing](#committing-pushing-and-syncing)
-- [Files and Data](#files-and-data)
+- [Git Setup and Authentication](#git-setup-and-authentication)
+- [VS Code, Committing, Pushing, and Syncing](#vs-code-committing-pushing-and-syncing)
+- [Files, Images, and Data](#files-images-and-data)
 - [Markdown and Formatting](#markdown-and-formatting)
 - [Instructor Questions](#instructor-questions)
 
@@ -20,19 +22,19 @@ Answers to common questions and troubleshooting tips for students and instructor
 
 ### What is a GitHub-based ELN?
 
-An Electronic Lab Notebook (ELN) built on GitHub stores your experimental records as plain-text Markdown files in a Git repository. Every change is tracked with a timestamp and author, making your notebook version-controlled, searchable, and auditable.
+An Electronic Lab Notebook (ELN) built on GitHub stores your experimental records as plain-text Markdown files alongside raw data in a Git repository. Every change is tracked with an author and timestamp, making your notebook version-controlled, searchable, portable, and auditable.
 
 ### Do I need to know how to code?
 
-No. You only need to learn a handful of Git commands (`add`, `commit`, `push`, `pull`) and basic Markdown formatting. Both are covered in [Getting Started](student-guidelines/01-getting-started.md).
+**No.** You only need basic Markdown formatting and the 4-step workflow (*save → stage → commit → push*). You can perform every step visually in VS Code or GitHub Desktop — no programming required. Start with [Student Guidelines — Getting Started](student-guidelines/01-getting-started.md).
 
-### Can I use GitHub Desktop instead of the command line?
+### Can I use GitHub Desktop instead of VS Code or the command line?
 
-Yes. [GitHub Desktop](https://desktop.github.com/) provides a graphical interface for all the core operations. The written guides use command-line examples, but every step has a Desktop equivalent.
+Yes. [GitHub Desktop](https://desktop.github.com/) provides a clean graphical interface for cloning, committing, syncing, and viewing history. Every step in our written guides has a direct GitHub Desktop equivalent.
 
 ### Can I use the GitHub web editor instead of cloning the repository?
 
-For small edits, yes — click the pencil icon on any file in the GitHub web interface to edit it directly. For larger work (adding many files, uploading data), cloning to your computer is more practical.
+For quick text edits (or if you are using a Chromebook/tablet), yes — click the **pencil icon** on any Markdown file on GitHub to edit and commit directly in your browser. For adding multiple data files, renaming files, or working offline, cloning with VS Code is much smoother.
 
 ---
 
@@ -40,85 +42,88 @@ For small edits, yes — click the pencil icon on any file in the GitHub web int
 
 ### I didn't receive the organization invitation email.
 
-1. Check your spam or junk folder.
-2. Log in to [github.com/notifications](https://github.com/notifications) to find the invitation directly.
-3. If it has expired (invitations expire after 7 days), ask your instructor to resend it.
+1. Check your spam, junk, or promotions folder.
+2. Sign in to [github.com/notifications](https://github.com/notifications) or visit the organization URL directly — pending invitations appear as a banner at the top of the page.
+3. Invitations expire after **7 days**. If yours expired, ask your instructor to resend it.
 
 ### I accepted the invitation, but I can't see my notebook repository.
 
-- Make sure you are logged in to the correct GitHub account.
-- Go to the organization page (your instructor will share the URL) and look under **Repositories**.
-- If your repository is not there, notify your instructor — it may not have been created yet.
+- Confirm you are signed in to the same GitHub account you gave your instructor.
+- Open the organization page shared by your instructor and select **Repositories**.
+- If your repository is still missing, notify your instructor — it may not have been created or assigned to your username yet.
 
-### My account was flagged or restricted by GitHub.
+### My new GitHub account was flagged or restricted.
 
-New accounts sometimes trigger GitHub's automated abuse-prevention checks. Open a support request at [support.github.com](https://support.github.com) with your institutional email and explain that you are a student. Resolution is usually quick.
+Brand-new accounts occasionally trigger GitHub's automated anti-spam filters. Submit a short ticket at [support.github.com](https://support.github.com) using your institutional (`.edu`) email explaining that you are a university student setting up a course lab notebook. Support typically resolves this quickly.
 
 ---
 
-## Git Setup and Configuration
+## Git Setup and Authentication
 
 ### `git` is not recognized after installation (Windows).
 
-Restart your terminal or open a new Command Prompt / PowerShell window after installing Git. If the problem persists, check that Git's `bin` directory is in your system `PATH` (the installer usually handles this automatically when you select "Git from the command line and also from 3rd-party software").
+Close and reopen PowerShell, Command Prompt, Git Bash, or VS Code after installing Git so your system reloads `PATH`. If the issue continues, reinstall Git from [git-scm.com/download/win](https://git-scm.com/download/win) and verify *"Git from the command line and also from 3rd-party software"* is checked.
 
-### Git is asking for my password on every push.
+### `git push` or `git clone` fails with a password or Enterprise login error.
 
-Configure a credential helper, so Git remembers your credentials:
+GitHub no longer accepts account passwords for Git command-line operations, and institutional GitHub Enterprise setups sometimes block HTTPS login prompts. You have two reliable options:
+
+- **Option A — SSH Key *(Recommended for Enterprise / repeated issues)*:** Follow our step-by-step **[SSH Key Setup Guide](student-guidelines/01b-ssh-setup.md)**.
+- **Option B — Personal Access Token (PAT):**
+  1. Go to **GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)**.
+  2. Select **Generate new token**, grant the `repo` scope, and choose an expiration date (e.g., end of semester).
+  3. Copy the token and paste it when Git prompts for a password.
+
+### Git asks for my credentials on every push.
+
+Enable Git's credential helper once:
 
 ```bash
-# macOS — use the system keychain
+# macOS — store in Apple Keychain
 git config --global credential.helper osxkeychain
 
-# Windows — use the built-in Windows Credential Manager
+# Windows — use Windows Credential Manager
 git config --global credential.helper manager
 
-# Linux
-git config --global credential.helper store
+# Linux — cache credentials in memory for 1 hour (safer than plaintext store)
+git config --global credential.helper 'cache --timeout=3600'
 ```
 
-### I get "Please tell me who you are" when trying to commit.
+### I get `"Please tell me who you are"` when committing.
 
-Run the one-time configuration:
+Set your global Git identity using the **same email** linked to your GitHub account:
 
 ```bash
 git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
+git config --global user.email "you@example.edu"
 ```
-
-Use the same email address as your GitHub account.
 
 ### My commits show the wrong name or email.
 
-Update your global config (see above). To fix the author on the most recent commit that has **not yet been pushed**:
+Update your global config above. To fix the author on your **most recent unpushed commit**:
 
 ```bash
-git commit --amend --reset-author
+git commit --amend --reset-author --no-edit
 ```
 
-Do not amend commits that have already been pushed — this rewrites history.
+> [!WARNING]
+> Do not amend commits that have already been pushed — rewriting shared history causes sync errors.
 
 ---
 
-## Committing, Pushing, and Syncing
+## VS Code, Committing, Pushing, and Syncing
 
-### `git push` asks for a username and password, but GitHub no longer accepts passwords.
+### I saved my file in VS Code, but my changes aren't showing on GitHub!
 
-GitHub removed password authentication for Git operations in August 2021. You need to authenticate with a **Personal Access Token (PAT)** or **SSH key**.
+Saving (`Cmd + S` / `Ctrl + S`) only saves to your local computer. To send your work to GitHub:
 
-**Option A — Personal Access Token:**
-1. Go to **GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)**.
-2. Click **Generate new token**, select the `repo` scope, and set an expiry.
-3. Copy the token. When Git prompts for a password, paste the token instead.
+1. Open the **Source Control** icon (branching tree) on the left sidebar of VS Code.
+2. Click **`+`** next to your edited file(s) to **Stage** them.
+3. Type a short commit message and choose **Commit & Push** (or run `git push` in the terminal).
 
-**Option B — SSH key:**
-1. Generate a key: `ssh-keygen -t ed25519 -C "you@example.com"`
-2. Add the public key to GitHub under **Settings → SSH and GPG keys**.
-3. Change your remote URL to SSH: `git remote set-url origin git@github.com:your-lab/notebook-your-name.git`
+### `git push` fails with `"rejected — non-fast-forward"`.
 
-### `git push` fails with "rejected — non-fast-forward".
-
-Someone else pushed changes (or you pushed from another computer) after your last `git pull`. Sync first:
+GitHub has newer commits than your local computer (for example, you edited a file in the GitHub web editor or synced your fork). Pull first, then push:
 
 ```bash
 git pull --rebase
@@ -127,20 +132,20 @@ git push
 
 ### I committed to the wrong branch.
 
-If the commit has not been pushed yet, you can move it:
+If the commit has **not yet been pushed**, move it cleanly:
 
 ```bash
-# Create the correct branch at the current commit
+# Create the correct branch containing your commit
 git checkout -b correct-branch-name
 
-# Remove the commit from the old branch (go back one commit)
+# Switch back and undo the last commit on the wrong branch
 git checkout wrong-branch-name
 git reset --hard HEAD~1
 ```
 
-### I accidentally committed a large file and push is failing.
+### I accidentally committed a file that is too large (> 100 MB) and push fails.
 
-GitHub rejects files larger than 100 MB. If the file was just committed (not yet pushed):
+If the commit has **not yet been pushed**:
 
 ```bash
 git rm --cached path/to/largefile
@@ -149,106 +154,79 @@ git add .gitignore
 git commit --amend --no-edit
 ```
 
-For files larger than 50 MB, consider [Git LFS](https://git-lfs.com/).
-
-### Changes I committed locally aren't showing on GitHub.
-
-You have committed but not pushed. Run:
-
-```bash
-git push
-```
-
-Always push at the end of each session so your instructor can see your work.
+For large scientific datasets (> 50 MB), ask your instructor about [Git LFS](https://git-lfs.com/) or external institutional storage.
 
 ---
 
-## Files and Data
+## Files, Images, and Data
 
 ### What is the maximum file size I can commit?
 
-GitHub warns for files over **50 MB** and blocks files over **100 MB**. For large data files (images, videos, raw instrument output), ask your instructor about enabling [Git LFS](https://git-lfs.com/) in your repository.
+GitHub warns for files over **50 MB** and blocks files over **100 MB**. Keep raw tabular data (`.csv`, `.tsv`) and compressed figures (`.png`, `.jpg`, `.svg`) in `data/`, and use [Git LFS](https://git-lfs.com/) or an institutional repository (linking the DOI/path in your entry) for huge imaging or sequencing files.
 
-### My image isn't displaying in the Markdown file.
+### My image isn't displaying in Markdown on GitHub.
 
-Check that:
-1. The **relative path** in your Markdown matches the actual file location exactly (paths are case-sensitive on Linux/macOS).
-2. The image file has been **committed and pushed** — a local file won't render on GitHub.
-3. The file extension is supported (`.png`, `.jpg`, `.gif`, `.svg`, `.webp` all work).
+Check these three common causes:
+1. **Relative path & case sensitivity:** `../data/2026-09-14_gel.png` must match the exact capitalization of both the folder (`data/` vs `Data/`) and filename.
+2. **File not pushed:** Make sure the image file itself was staged, committed, and pushed — local files on your hard drive cannot render on GitHub.
+3. **Supported format:** Use `.png`, `.jpg`, `.gif`, `.svg`, or `.webp` (note that `.tif` / `.tiff` files do not render inline in most web browsers — keep the `.tif` as raw data and save a `.png` copy for inline display).
 
 ```markdown
-<!-- Example of a correct relative path from experiments/ to data/ -->
-![Gel image showing two bands](../data/2025-03-14_gel-image.png)
+<!-- Correct relative path from experiments/ to data/ with descriptive alt text -->
+![1% agarose gel showing 1,500 bp band in Lane 3](../data/2026-09-14_gel-image.png)
 ```
 
-### Can I store sensitive data (patient records, unpublished sequences) in the notebook?
+### Can I store sensitive or regulated data (patient records, human subjects, unpublished proprietary sequences)?
 
-**No**, if the repository is accessible to others. Consult your institution's data governance policies before committing any sensitive or regulated data. Use a **private** repository at a minimum, and consider whether GitHub's terms of service and your institution's policies permit the data type at all.
+**No — stop and check institutional policy first.** Never commit regulated, personally identifiable, or HIPAA/FERPA-protected data to a public repository. Even in a private GitHub repository, verify with your instructor and institution's data governance office whether GitHub is approved for that data classification.
 
-### How do I undo committing a file I shouldn't have committed?
+### How do I remove a file I accidentally committed?
 
-If the file was just committed and **not yet pushed**:
-
-```bash
-git rm --cached sensitive-file.txt
-echo "sensitive-file.txt" >> .gitignore
-git add .gitignore
-git commit --amend --no-edit
-```
-
-If it was already pushed, contact your instructor and consult [GitHub's documentation on removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+- **If not yet pushed:**
+  ```bash
+  git rm --cached sensitive-file.txt
+  echo "sensitive-file.txt" >> .gitignore
+  git add .gitignore
+  git commit --amend --no-edit
+  ```
+- **If already pushed:** Contact your instructor immediately and follow [GitHub's guide on removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 ---
 
 ## Markdown and Formatting
 
-### My table isn't rendering correctly.
+### My Markdown table isn't rendering properly.
 
-Tables in Markdown require:
-- A header row.
-- A separator row of dashes (`---`), one per column.
-- `|` delimiters on each side.
+Tables require a header row, a separator row of dashes (`---`) with one column per header, and no blank lines inside the table:
 
 ```markdown
-| Column A | Column B |
-|----------|----------|
-| value 1  | value 2  |
+| Sample | OD600 | Notes |
+| :--- | :---: | :--- |
+| Control | 0.01 | Blank media |
+| Isolate B4 | 0.64 | Exponential phase |
 ```
 
-Make sure there are no extra blank lines inside the table.
-
-### How do I add a checkbox (task list)?
+### How do I add checkboxes (task lists)?
 
 ```markdown
-- [ ] Unchecked item
-- [x] Checked item
+- [ ] Unchecked next step
+- [x] Completed step
 ```
 
-Checkboxes render as interactive tick-boxes on GitHub.
+### How do I write subscripts, superscripts, or code blocks?
 
-### How do I write a code block?
-
-Wrap code in triple backticks and optionally specify the language for syntax highlighting:
+- **Subscripts & superscripts:** `H<sub>2</sub>O` → H<sub>2</sub>O · `10<sup>6</sup>` → 10<sup>6</sup>
+- **Fenced code blocks:** Wrap commands or code in triple backticks with a language name:
 
 ````markdown
 ```bash
-git push
-```
-
-```python
-import pandas as pd
+git status
 ```
 ````
 
-### Headings in my file aren't appearing in the outline / table of contents.
+### My headings aren't showing up in GitHub's Table of Contents.
 
-Make sure there is a space between the `#` character and the heading text, and that the heading is not inside a code block:
-
-```markdown
-# Correct Heading
-
-#IncorrectHeading
-```
+Always put a space after `#` (`## Results`, not `##Results`), and make sure headings are not inside a fenced code block.
 
 ---
 
@@ -256,53 +234,59 @@ Make sure there is a space between the `#` character and the heading text, and t
 
 ### How many students can I add to a free GitHub Organization?
 
-GitHub Free Organizations support unlimited members and unlimited public repositories. Private repositories are limited to **3 collaborators** per repo on the Free plan unless you are verified through [GitHub Education](https://education.github.com/teachers), which grants free Team-tier features.
+GitHub Free Organizations support unlimited members and public repositories. To unlock **GitHub Team** features (such as private student repositories with branch protection and unlimited collaborators) at no cost, verify your educator status at [education.github.com/teachers](https://education.github.com/teachers).
 
 ### A student cannot see their repository.
 
-1. Confirm the student accepted the organization invitation.
-2. Go to the repository → **Settings → Collaborators and teams** and verify the student (or their team) has at least **Read** access.
-3. If access was granted via a team, confirm the student is actually a member of that team.
+1. Confirm the student accepted the organization invitation (check **People → Pending invitations**).
+2. Open the student's repository → **Settings → Collaborators and teams** and confirm the student has **Write** (`push`) access.
+3. If using Teams, confirm the student was added to the correct team and the team is linked to the repository.
 
-### How do I leave feedback on a student's notebook?
+### How do I leave feedback on student notebooks?
 
-Several options, depending on your preference:
-- **GitHub Issues** — open an issue in the student's repository with your comments. This creates a persistent, dated record.
-- **Pull Request reviews** — if students submit work via pull requests, use inline review comments.
-- **Commit comments** — click on any commit in the repository and add a comment directly to that commit.
+- **GitHub Issues** *(best for weekly checkpoints & rubrics)* — persistent, labeled, and assignable.
+- **Inline Commit Comments** *(best for specific line-level edits)* — click any commit and select `+` next to a line.
+- **Pull Request Reviews** *(best for formal sign-off workflows)* — requires branch protection on `main`.
 
-See [Review and Grade Notebooks](instructor-setup/04-review-notebooks.md) for a full workflow.
+See [Step 4 — Review and Grade Notebooks](instructor-setup/04-review-notebooks.md) and our [ELN Assessment Rubric](templates/rubric.md).
 
-### Can I restrict students from editing their own commit history?
+### Can I prevent students from rewriting commit history?
 
-Enable **branch protection** on the `main` branch:
-1. Go to **Settings → Branches → Add branch protection rule**.
-2. Set branch name pattern to `main`.
-3. Enable **"Require a pull request before merging"** and disable force-pushes.
+Yes — enable a branch protection rule on `main` (**Settings → Branches → Add branch protection rule**) and leave **Allow force pushes** disabled. This blocks `git push --force` while still letting you choose whether to require Pull Requests.
 
-This prevents `git push --force` and history rewrites on `main`.
+### How do I bulk-create notebook repositories for a full class?
 
-### How do I bulk-create notebook repositories for all students?
-
-Use the [GitHub Classroom](https://classroom.github.com/) tooling or the GitHub CLI with a simple shell loop:
+Use [GitHub Classroom](https://classroom.github.com/) or the GitHub CLI (`gh`):
 
 ```bash
-# Requires gh CLI and appropriate org permissions
+ORG="your-org"
+TEMPLATE="notebook-template"
+
 while IFS= read -r username; do
-  gh repo create your-org/notebook-"$username" \
-    --template your-org/notebook-template \
-    --private \
-    --add-collaborator "$username"
-done < student-list.txt
+  [ -z "$username" ] && continue
+  gh repo create "$ORG/notebook-$username" \
+    --template "$ORG/$TEMPLATE" \
+    --private
+
+  gh api --method PUT \
+    -H "Accept: application/vnd.github+json" \
+    "/repos/$ORG/notebook-$username/collaborators/$username" \
+    -f permission=push
+done < students.txt
 ```
 
-See [Invite Students](instructor-setup/03-invite-students.md) for the full walkthrough.
+See [Step 3 — Invite Students & Provision Notebooks](instructor-setup/03-invite-students.md) for the complete CSV-based workflow.
 
 ---
 
 ## Still Stuck?
 
-- Open a **GitHub Issue** in your notebook repository and tag your instructor.
-- Consult the relevant section of the [Student Guidelines](student-guidelines/README.md) or [Instructor Setup Guide](instructor-setup/README.md).
-- Visit [GitHub Docs](https://docs.github.com) for official documentation.
-- Attend lab or course office hours.
+- Review the [Student Guidelines](student-guidelines/README.md) or [Instructor Setup Guide](instructor-setup/README.md).
+- Open a **GitHub Issue** in your notebook repository and tag your instructor or TA.
+- Consult [GitHub Docs](https://docs.github.com) or attend lab office hours.
+
+---
+
+| ← Back | ↑ Top | Next → |
+| :--- | :---: | ---: |
+| [Main README](README.md) | [FAQ](#frequently-asked-questions-faq) | [Accessibility Guidelines](ACCESSIBILITY.md) |

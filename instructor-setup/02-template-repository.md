@@ -1,120 +1,126 @@
+[Home](../README.md) / [Instructor Setup](README.md) / **Step 2 — Create a Template Repository**
+
 # Step 2 — Create a Template Repository
 
-A template repository provides the starting folder structure, placeholder files, and instructions that every student notebook will be built from. Creating it once saves setup time for each student.
+> **At a Glance**  
+> **Estimated Time:** 15 minutes · **Output:** A reusable `notebook-template` repository  
+> **Aligned Outcomes (LO 2 & LO 3):** Design a structured starter notebook tailored to your course's specific experimental and assessment requirements.
 
-← **[Back to Instructor Setup](README.md)**
+A **template repository** packages your folder layout, starter `README.md`, entry templates, and `.gitignore` into one reusable blueprint so every student starts Week 1 ready to document experiments cleanly.
+
+> [!TIP]
+> **Evaluate before you copy (LO 3):** Before adding templates, review the **[Templates & Evaluation Guide](../templates/README.md)** to decide which sections are essential for your course type (Introductory Lab, CURE, Independent Research, or Computational Lab).
 
 ---
 
 ## 2.1 Create the Repository
 
-1. Go to your organization page on GitHub.
-2. Click **New repository**.
-3. Fill in the details:
-   - **Repository name:** `notebook-template`
-   - **Description:** `Template for student ELN notebooks`
-   - **Visibility:** **Private** (recommended — only organization members can see it)
-4. Check **Add a README file**.
-5. Click **Create repository**.
+1. Open your GitHub Organization page (or personal account if using the Fork model) and select **New repository**.
+2. Fill in the repository settings:
+   - **Repository name:** `notebook-template` (or `[course-code]-notebook-template`).
+   - **Description:** `Starter template for student Electronic Lab Notebooks`.
+   - **Visibility:** **Private** (recommended inside an Organization) or **Public** (if using the Fork model or sharing openly as an OER).
+3. Check **Add a README file** and select **Create repository**.
 
 ---
 
-## 2.2 Mark It as a Template
+## 2.2 Enable the "Template repository" Setting
 
-1. In the new repository, go to **Settings → General**.
-2. Under **Repository details**, check **Template repository**.
-3. Click **Save changes**.
+1. Inside your new repository, go to **Settings → General**.
+2. Check the **Template repository** box (GitHub saves this setting automatically).
 
-When you create student repositories in Step 3, you will use this template to pre-populate them.
+This enables one-click or automated CLI creation of identical student notebooks in [Step 3](03-invite-students.md) without carrying over your template's messy setup commit history.
 
 ---
 
-## 2.3 Add the Recommended Folder Structure
+## 2.3 Add the Standard Folder Structure
 
-Clone the template repository locally and set up the standard folder layout:
+Clone your template repository locally and create the recommended folders (with `.gitkeep` placeholders so Git tracks empty directories):
 
 ```bash
 git clone https://github.com/your-org/notebook-template.git
 cd notebook-template
 
-# Create folders with placeholder files, so Git tracks them
-mkdir -p experiments data protocols references summaries
+mkdir -p experiments data protocols references summaries templates
 touch experiments/.gitkeep data/.gitkeep protocols/.gitkeep \
       references/.gitkeep summaries/.gitkeep
 
 git add .
-git commit -m "Initialize notebook folder structure"
+git commit -m "Initialize standard ELN folder structure"
 git push
 ```
 
 ---
 
-## 2.4 Add a Student README Template
+## 2.4 Customize the Student `README.md`
 
-Replace the auto-generated `README.md` with a student-facing template:
+Replace the placeholder `README.md` with a clean student-facing front page:
 
 ```markdown
 # Lab Notebook — [Student Name]
 
-**Course / Lab:** [Course or Lab Name]  
-**Instructor:** [Instructor Name]  
-**Term:** [Semester and Year]
+**Course / Lab:** [Course Code & Name]  
+**Instructor / TA:** [Names]  
+**Term:** [Semester and Year]  
 
 ---
 
 ## Project Overview
 
-_Briefly describe your research question or project goals._
+_Briefly describe your research question or course objectives (2–4 sentences)._
 
 ---
 
-## Contents
+## Notebook Contents
 
-| Folder | Description |
-|--------|-------------|
-| `experiments/` | Individual experiment entries |
-| `data/` | Raw data files |
-| `protocols/` | Step-by-step procedures |
-| `references/` | Literature notes |
-| `summaries/` | Weekly and milestone summaries |
+| Folder | What Goes Here |
+| :--- | :--- |
+| `experiments/` | Dated experiment entries (`YYYY-MM-DD_short-title.md`) |
+| `data/` | Unmodified raw data files (CSV, images, instrument outputs) |
+| `protocols/` | Reusable step-by-step protocols |
+| `references/` | Literature notes and citations |
+| `summaries/` | Weekly or milestone summaries |
+| `templates/` | Starter templates to copy for each new entry |
 
 ---
 
-## Recent Work
+## Recent Progress
 
-_Update this section weekly._
+_Update this section weekly with links to your latest entries._
 ```
 
-Commit this `README.md`:
+Commit and push:
 
 ```bash
 git add README.md
-git commit -m "Add student README template"
+git commit -m "Add student-facing README template"
 git push
 ```
 
 ---
 
-## 2.5 Add Entry Templates
+## 2.5 Add Starter Entry Templates (and an Example)
 
-Copy the entry templates from this ELN repository into the template repository so students have them on day one:
+Copy the templates your course needs from this ELN repository into your template's `templates/` folder. Including the worked example helps students understand your quality expectations immediately!
 
 ```bash
-mkdir -p templates
-# Copy templates from the ELN guidelines repo
 cp /path/to/eln/templates/experiment-entry.md templates/
 cp /path/to/eln/templates/weekly-summary.md templates/
+cp /path/to/eln/templates/protocol-template.md templates/
+cp /path/to/eln/templates/example-experiment-entry.md templates/
 
 git add templates/
-git commit -m "Add experiment entry and weekly summary templates"
+git commit -m "Add experiment, weekly summary, protocol templates and worked example"
 git push
 ```
 
+*(Customize `templates/experiment-entry.md` to add course-specific metadata such as **Isolate ID**, **Lab Section**, or **Software Environment** before provisioning student repos.)*
+
 ---
 
-## 2.6 (Optional) Add a .gitignore
+## 2.6 Add a `.gitignore` File
 
-Add a `.gitignore` to prevent accidental commits of system files:
+Prevent operating-system clutter and temporary editor files from polluting student commits:
 
 ```gitignore
 # macOS
@@ -122,34 +128,44 @@ Add a `.gitignore` to prevent accidental commits of system files:
 
 # Windows
 Thumbs.db
+Desktop.ini
 
-# Jupyter Notebooks checkpoints
+# Editor / IDE
+.vscode/
+
+# Jupyter & Python
 .ipynb_checkpoints/
-
-# Python
 __pycache__/
 *.pyc
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
 ```
+
+Commit and push:
 
 ```bash
 git add .gitignore
-git commit -m "Add .gitignore"
+git commit -m "Add .gitignore for OS and analysis tool temporary files"
 git push
 ```
 
 ---
 
-## Verification
+## Verification Checklist
 
-Before continuing, confirm:
+Before provisioning student notebooks, confirm:
 
-- [ ] The repository is visible at `github.com/your-org/notebook-template`.
-- [ ] **Template repository** is checked in Settings.
-- [ ] Folders `experiments/`, `data/`, `protocols/`, `references/`, `summaries/` exist.
-- [ ] `templates/experiment-entry.md` and `templates/weekly-summary.md` are present.
+- [ ] Repository is live at `github.com/your-org/notebook-template`.
+- [ ] **Template repository** is checked under **Settings → General**.
+- [ ] Standard folders (`experiments/`, `data/`, `protocols/`, `references/`, `summaries/`, `templates/`) appear on GitHub.
+- [ ] Starter templates are customized for your course learning outcomes.
+- [ ] `.gitignore` is committed.
 
 ---
 
-## Next Step
-
-→ [Invite Students](03-invite-students.md)
+| ← Back | ↑ Top | Next → |
+| :--- | :---: | ---: |
+| [Step 1: Create Organization](01-create-organization.md) | [Step 2: Template Repository](#step-2--create-a-template-repository) | [Step 3: Invite Students](03-invite-students.md) |

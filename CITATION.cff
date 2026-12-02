@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use or adapt this open educational resource in teaching, lab onboarding, or research, please cite it as below."
+title: "Promoting Open Science & Open Education through Accessible and Electronic Lab Notebooks"
+type: dataset
+version: "3.0"
+date-released: "2026-08-25"
+doi: "10.25334/Z6TY-AA95"
+license: MIT
+repository-code: "https://github.com/ccgoller/eln"
+url: "https://doi.org/10.25334/Z6TY-AA95"
+authors:
+  - family-names: "Goller"
+    given-names: "Carlos C."
+    affiliation: "Department of Biological Sciences, NC State University"
+  - family-names: "Vivek Kulkarni"
+    given-names: "Shruti"
+    affiliation: "NC State University"
+  - family-names: "Gundewar"
+    given-names: "Soham"
+    affiliation: "NC State University"
+  - family-names: "Loyola Padilla"
+    given-names: "Camila"
+    affiliation: "NC State University"
+keywords:
+  - electronic lab notebook
+  - ELN
+  - open science
+  - open pedagogy
+  - GitHub
+  - undergraduate research
+  - reproducibility
+  - accessibility

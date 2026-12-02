@@ -1,82 +1,87 @@
-# Step 1 — Create a GitHub Organization (optional)
+[Home](../README.md) / [Instructor Setup](README.md) / **Step 1 — Create a GitHub Organization**
 
-A **GitHub Organization** is the shared workspace that houses all student notebook repositories. This keeps everything in one place and lets you manage access in bulk. GitHub offers limited free organization features. Your institution may support creating a GitHub Organization using your .edu account. Creation of a GitHub Organization is optional.
+# Step 1 — Create a GitHub Organization *(Optional)*
 
-← **[Back to Instructor Setup](README.md)**
+> **At a Glance**  
+> **Estimated Time:** 10 minutes · **Output:** A shared course or lab workspace (`github.com/your-org-name`)  
+> **Skip this step if:** Your institution already provides an Enterprise Organization/Team for your course, or you chose the Shared-Repo Fork model.
+
+A **GitHub Organization** acts as a dedicated workspace that houses your template repository and every student's notebook in one organized location.
 
 ---
 
 ## 1.1 Create the Organization
 
-1. Log in to GitHub with your instructor account.
-2. Click the **+** icon in the top-right corner and select **New organization**.
-3. Choose the **Free** plan (sufficient for most academic uses; see note below on GitHub Education).
-4. Fill in the details:
-   - **Organization name:** choose something short and identifiable, e.g., `goller-lab` or `mb360-fall2026`.
-   - **Contact email:** your institutional email address.
-   - **Belongs to:** select **My personal account** unless your institution has an enterprise account.
-5. Click **Create organization**.
+1. Sign in to GitHub with your instructor account.
+2. Select the **`+`** icon in the top-right corner and choose **New organization**.
 
-> **Tip — GitHub Education:** If you are using the organization for a course, apply for a [GitHub Education](https://education.github.com/teachers) discount. Verified educators receive free access to GitHub Team features (private repositories, etc.) for their organization.
+<img width="2934" height="1600" alt="GitHub top navigation bar showing the plus dropdown menu with New organization highlighted" src="GitHubOrganization.png" />
 
-<img width="2934" height="1600" alt="GitHub + button and 'Create a new organization' menu" src="/instructor-setup/GitHubOrganization.png" />
+3. Select the **Free** plan to get started.
+4. Enter your organization details:
+   - **Organization name:** Use a short, clear identifier (for example, `goller-lab` or `bio360-fall2026`).
+   - **Contact email:** Your institutional (`.edu`) email address.
+   - **Belongs to:** Choose **My personal account** (unless instructed otherwise by campus IT).
+5. Select **Create organization**.
 
----
-
-## 1.2 Configure Organization Settings
-
-After creating the organization, adjust these settings (**Settings** tab of the organization):
-
-### Member privileges
-- **Base permissions:** set to **No permission** — students should only access repositories you explicitly grant them.
-- **Allow members to create repositories:** **Disabled** — you will create notebook repositories for students.
-
-### Repository defaults
-- **Default branch name:** `main`
+> [!TIP]
+> **Unlock Free Private Team Features via GitHub Education:** Verified faculty and instructors receive free **GitHub Team** upgrades for course organizations — including unlimited private repositories and branch protection. Apply at [education.github.com/teachers](https://education.github.com/teachers) at least 1–2 weeks before classes start.
 
 ---
 
-## 1.3 Add Yourself as an Owner
+## 1.2 Configure Privacy & Default Settings
 
-You are automatically an Owner when you create the organization. If you want a co-instructor or teaching assistant to also have admin access:
+Immediately after creating your organization, open its **Settings** tab and set privacy-safe defaults:
 
-1. Go to **People** on the organization page.
-2. Click **Invite member**.
-3. Enter their GitHub username or email.
-4. Set their role to **Owner**.
+### Member Privileges (**Settings → Member privileges**)
+- **Base permissions:** Set to **No permission**. This ensures students can only view or edit the specific notebook repository you assign to them — protecting peer privacy and academic integrity.
+- **Repository creation:** Uncheck **Allow members to create repositories** so students use your provisioned notebooks rather than creating stray repositories.
 
----
+### Repository Defaults (**Settings → Repository defaults**)
+- **Default branch name:** Confirm it is set to `main`.
 
-## 1.4 (Optional) Create Teams
-
-Teams let you group students by lab section, project, or cohort and manage permissions at the group level. 
-
-If needed, email your system administrator once you have your course roster to create a team and invite participants.
-
-1. Go to **Teams** on the organization page.
-2. Click **New team**.
-3. Name the team (e.g., `Team-Fungi`, `UGresearch-fall2026`).
-4. Add members after you have invited them in Step 3.
+> [!IMPORTANT]
+> **Why `No permission` matters:** By default, GitHub Organizations grant all members Read access to every repository in the organization. Changing Base permissions to **No permission** keeps each student's private notebook visible only to that student, you, and designated TAs/Owners.
 
 ---
 
-## Verification
+## 1.3 Add Co-Instructors and Teaching Assistants
 
-### Before continuing, confirm:
+You are automatically an **Owner** when you create the organization. To grant co-instructors or TAs full access to review all student notebooks:
 
-- [ ] You can view the organization at `github.com/your-org-name`.
-- [ ] You appear as an **Owner** under **People**.
-- [ ] Member base permissions are set to **No permission**.
-
-### For GitHub Teams in GitHub Environments, confirm:
-
-- [ ] Email your system administrator to set up a **repository or team for your course**.
-- [ ] Verify that you have access to your team.
-- [ ] Review members to help those struggling to log in. In some cases, students may need to log into the system before continuing. 
-
+1. Go to the **People** tab on your organization page.
+2. Select **Invite member**.
+3. Enter their GitHub username or email address.
+4. Assign the **Owner** role (or create a dedicated `instructors-tas` Team with Maintain/Admin access to student repos).
 
 ---
 
-## Next Step
+## 1.4 *(Optional)* Organize Cohorts with Teams
 
-→ [Create a Template Repository](02-template-repository.md)
+**Teams** make it easy to group students by lab section, project group, or semester cohort:
+
+1. Go to the **Teams** tab on your organization page and select **New team**.
+2. Name the team clearly (for example, `section-001`, `team-fungi`, or `ug-research-fall2026`).
+3. Populate team members after inviting students in [Step 3](03-invite-students.md).
+
+*(If you use a campus-managed GitHub Enterprise environment, email your system administrator with your roster to request a course team and verify your instructor access before Week 1.)*
+
+---
+
+## Verification Checklist
+
+### For a standard GitHub Organization:
+- [ ] Organization is accessible at `github.com/your-org-name`.
+- [ ] You (and any co-instructors/TAs) appear as **Owners** under **People**.
+- [ ] **Base permissions** are set to **No permission**.
+- [ ] Default branch name is `main`.
+
+### For an institutional GitHub Enterprise Team:
+- [ ] System administrator has provisioned your course repository or team.
+- [ ] You verified access to the team and confirmed how students sign in for the first time.
+
+---
+
+| ← Back | ↑ Top | Next → |
+| :--- | :---: | ---: |
+| [Instructor Setup](README.md) | [Step 1: Create Organization](#step-1--create-a-github-organization-optional) | [Step 2: Create a Template Repository](02-template-repository.md) |

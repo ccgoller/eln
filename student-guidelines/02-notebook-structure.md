@@ -1,73 +1,92 @@
+[Home](../README.md) / [Student Guidelines](README.md) / **2. Structuring Your Lab Notebook**
+
 # 2. Structuring Your Lab Notebook
 
-A consistent folder structure makes your notebook easy to navigate — for you, your collaborators, and your instructor.
+> **At a Glance**  
+> **Estimated Time:** 10 minutes · **Prerequisites:** A cloned notebook repository ([Step 1](01-getting-started.md))  
+> **Aligned Outcomes (LO 2 & LO 3):** Explain why predictable folders and templates improve reproducibility, and evaluate how folder structures adapt across courses and projects.
 
-← **[Back to Student Guidelines](README.md)**
+---
+
+## Why Structure Matters
+
+A predictable folder layout saves hours over a semester — for you, your lab partners, and your instructor. When every file lives in an expected folder with a chronological name, anyone can trace an experiment from protocol → raw data → final figure in seconds.
+
+> [!NOTE]
+> **Already see folders in your repository?** If your instructor built your notebook from a template or shared course repository (such as a `Notebooks/` or `experiments/` layout), **keep your course's structure** and follow any course-specific naming rules. Only run the setup commands below if you started with an empty repository.
 
 ---
 
 ## Recommended Folder Layout
 
-```
+```text
 notebook-your-name/
-├── README.md                  ← overview and project summary (update regularly)
-├── experiments/               ← one file per experiment or session
-│   ├── YYYY-MM-DD_title.md
+├── README.md                  ← front page & project overview (update weekly)
+├── experiments/               ← one Markdown file per lab session or experiment
+│   ├── 2026-09-14_pcr-optimization.md
 │   └── ...
-├── data/                      ← raw data files (CSV, images, etc.)
-│   ├── YYYY-MM-DD_dataset.csv
+├── data/                      ← untouched raw data files (CSV, gel images, spectra)
+│   ├── 2026-09-14_gel-image.png
 │   └── ...
-├── protocols/                 ← reusable step-by-step procedures
-│   └── protocol-name.md
-├── references/                ← papers, notes, and literature summaries
-│   └── author-YYYY-keyword.md
-└── summaries/                 ← weekly or milestone summaries
-    └── YYYY-WXX_weekly.md
+├── protocols/                 ← reusable, versioned step-by-step SOPs
+│   └── protocol-16s-colony-pcr.md
+├── references/                ← literature summaries, paper notes, citations
+│   └── lane-1991-16s-primers.md
+├── summaries/                 ← weekly or milestone reflection summaries
+│   └── 2026-W37_weekly.md
+└── templates/                 ← starter templates copied into new entries
+    ├── experiment-entry.md
+    ├── weekly-summary.md
+    └── protocol-template.md
 ```
 
 ---
 
 ## File Naming Conventions
 
-| Folder | Pattern | Example |
-|--------|---------|---------|
-| `experiments/` | `YYYY-MM-DD_short-title.md` | `2025-03-14_pcr-optimization.md` |
-| `data/` | `YYYY-MM-DD_description.ext` | `2025-03-14_gel-image.png` |
-| `protocols/` | `protocol-name.md` | `protocol-western-blot.md` |
-| `references/` | `author-YYYY-keyword.md` | `smith-2022-crispr.md` |
-| `summaries/` | `YYYY-WXX_weekly.md` | `2025-W11_weekly.md` |
+Consistent naming ensures files sort automatically in chronological order across Windows, macOS, Linux, and GitHub:
 
-**Rules:**
-- Use **lowercase** and **hyphens** instead of spaces.
-- Always start experiment and data files with the **ISO date** (`YYYY-MM-DD`) for automatic chronological sorting.
-- Keep titles short but descriptive.
+| Folder | Standard Pattern | Example | Purpose |
+| :--- | :--- | :--- | :--- |
+| `experiments/` | `YYYY-MM-DD_short-title.md` | `2026-09-14_pcr-optimization.md` | Individual lab session entries |
+| `data/` | `YYYY-MM-DD_description.ext` | `2026-09-14_gel-image.png` | Raw datasets, images, instrument exports |
+| `protocols/` | `protocol-name.md` | `protocol-western-blot.md` | Reusable lab procedures |
+| `references/` | `author-YYYY-keyword.md` | `smith-2024-crispr.md` | Paper notes and background reading |
+| `summaries/` | `YYYY-WXX_weekly.md` | `2026-W37_weekly.md` | Weekly or milestone progress reports |
 
-All the Folders we will be using for the rest of the semester (Experiments, data, protocols, references, and summaries) will be created in the Setting up the structure step.
-
----
-
-## Your README.md
-
-Your repository's `README.md` is the front page of your notebook. Keep it updated with:
-
-- **Project title and brief description**
-- **Your name and contact / institutional affiliation**
-- **Objectives** — what are you trying to find out?
-- **Status** — what stage is the project at?
-- **Index of major experiments** (optional, link to key entries)
+**Three golden naming rules:**
+1. **Use lowercase letters and hyphens** instead of spaces (`pcr-optimization.md`, not `PCR Optimization final v2.md`).
+2. **Lead with ISO dates (`YYYY-MM-DD`)** on experiments and data so files sort chronologically by default.
+3. **Follow course overrides if specified:** Some lab courses ask for a specific submission prefix (for example, `Lab-1-YourName-YYYY-MM-DD.md`). When in doubt, follow your syllabus.
 
 ---
 
-## Setting Up the Structure
+## Maintaining Your Notebook `README.md`
 
-Run these commands once after cloning your repository. Make sure to replace "notebook-your-name" with your actual notebook name:
+Your repository's root `README.md` is the **table of contents and dashboard** of your notebook — and the first page your instructor sees. Keep it updated with:
+
+- **Project or Course Title** and a 2–3 sentence summary.
+- **Your Name, Lab Partner(s), and Term.**
+- **Key Objectives** — what questions are you investigating?
+- **Current Status** — updated weekly with links to your latest entries.
+
+---
+
+## Setting Up the Folder Structure *(If Starting from Scratch)*
+
+Git does not track completely empty folders, so placing a tiny `.gitkeep` placeholder file inside each folder ensures GitHub displays all folders immediately.
+
+<details>
+<summary><strong>macOS / Linux / Windows Git Bash</strong> — Click to expand</summary>
+
+Replace `notebook-your-name` with your actual cloned folder name:
 
 ```bash
 cd notebook-your-name
 
 mkdir -p experiments data protocols references summaries
 
-# Create placeholder files, so Git tracks the empty folders
+# Create placeholder files so Git tracks the empty folders
 touch experiments/.gitkeep data/.gitkeep protocols/.gitkeep \
       references/.gitkeep summaries/.gitkeep
 
@@ -76,10 +95,42 @@ git commit -m "Initialize notebook folder structure"
 git push
 ```
 
+</details>
+
+<details>
+<summary><strong>Windows PowerShell</strong> — Click to expand</summary>
+
+```powershell
+cd notebook-your-name
+
+New-Item -ItemType Directory -Force experiments, data, protocols, references, summaries | Out-Null
+foreach ($dir in "experiments","data","protocols","references","summaries") {
+  New-Item -ItemType File -Force "$dir/.gitkeep" | Out-Null
+}
+
+git add .
+git commit -m "Initialize notebook folder structure"
+git push
+```
+
+</details>
+
 ---
 
-This will create folders that you can use to organize your data and experiments on your computer. Check out your notebook folder to see the new folders created. 
+## Evaluate Your Templates (LO 3)
 
-## Next Step
+Before diving into your first lab session, explore the **[Templates & Evaluation Guide](../templates/README.md)** to compare which template features matter most for your specific course or research project.
 
-→ [Recording Experiments](03-recording-experiments.md)
+---
+
+## Verification Checklist
+
+- [ ] You understand the purpose of `experiments/`, `data/`, `protocols/`, `references/`, and `summaries/` (or your course's equivalent folders).
+- [ ] Your repository `README.md` includes your name, course/project, and objectives.
+- [ ] You know your course's required file-naming convention.
+
+---
+
+| ← Back | ↑ Top | Next → |
+| :--- | :---: | ---: |
+| [1. Getting Started](01-getting-started.md) | [2. Structuring Your Lab Notebook](#2-structuring-your-lab-notebook) | [3. Recording Experiments](03-recording-experiments.md) |
