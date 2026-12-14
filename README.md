@@ -30,33 +30,58 @@
 
 ---
 
-## Why Use GitHub as an Electronic Lab Notebook?
+## What Is an Electronic Lab Notebook?
 
-Traditional paper notebooks are hard to search, difficult to share remotely, and easy to lose. GitHub solves these challenges using open, plain-text tools widely adopted across modern science:
+An **electronic lab notebook (ELN)** is a digital record of what you did in the lab, what you saw, and what you think it means. Instead of a paper notebook, you write short entries in plain text and save them on **GitHub**, a free website that keeps every version of your work.
 
-| Benefit | How GitHub Supports Reproducible Science |
+You do **not** need to know how to code. If you can write a lab report, you can keep a GitHub notebook.
+
+---
+
+## 5-Minute Quick Start
+
+> [!TIP]
+> **New to GitHub?** Every guide gives step-by-step instructions with point-and-click options (VS Code, the GitHub web editor, or GitHub Desktop). Command-line steps are always optional.
+
+1. **Pick your path:** [Student Guidelines](student-guidelines/README.md) or [Instructor Setup Guide](instructor-setup/README.md).
+2. **See what a good entry looks like:** Read the [worked example entry](templates/example-experiment-entry.md).
+3. **Save your first entry:** Write a practice entry and make your first *commit* (a saved, time-stamped snapshot of your work).
+
+---
+
+## Why Use GitHub as a Lab Notebook?
+
+Paper notebooks are hard to search, hard to share, and easy to lose. GitHub fixes these problems with free tools used by scientists everywhere:
+
+| Benefit | What It Means for You |
 | :--- | :--- |
-| **Automatic Version History** | Every `commit` records *who* made a change, *when*, and *why* — creating a transparent audit trail without erasing prior work. |
-| **Open & Future-Proof Format** | Entries are written in plain-text **Markdown** (`.md`), readable on any device decades from now without proprietary software lock-in. |
-| **Structured Templates** | Reusable templates standardize metadata, protocols, data links, and reflection across an entire class or research group. |
-| **Integrated Feedback** | Instructors and peers can leave dated, line-by-line feedback through **GitHub Issues**, **Commit Comments**, and **Pull Requests**. |
-| **Transferable Career Skills** | Students build practical version-control and open-science habits used in academic research, biotechnology, and data science. |
+| **Automatic history** | Every save (a *commit*) records who changed what, when, and why. Nothing is ever erased. |
+| **Works anywhere, for decades** | Entries are plain-text **Markdown** (`.md`) files that any device can open. |
+| **Ready-made templates** | Templates give every entry the same helpful structure: materials, methods, results, and reflection. |
+| **Easy feedback** | Instructors and classmates can comment on specific lines using **Issues**, **commit comments**, and **pull requests**. |
+| **Skills employers value** | You practice version control and open science, which are used in research, biotech, and data science. |
 
 ---
 
 ## Learning Outcomes & Resource Map
 
-By working through this resource, learners and educators will be able to:
+After using this resource, you will be able to:
 
 | # | Learning Outcome | Where You Practice It | How It Is Assessed |
 | :---: | :--- | :--- | :--- |
-| **LO 1** | **Describe** the use of GitHub as a platform for reproducible laboratory documentation. | [Why GitHub as an ELN](#why-use-github-as-an-electronic-lab-notebook), [Student Guidelines](student-guidelines/README.md), [Best Practices](student-guidelines/04-best-practices.md) | Entry metadata, raw-data immutability, transparent error tracking via Issues |
+| **LO 1** | **Describe** the use of GitHub as a platform for reproducible laboratory documentation. | [Why GitHub as an ELN](#why-use-github-as-a-lab-notebook), [Student Guidelines](student-guidelines/README.md), [Best Practices](student-guidelines/04-best-practices.md) | Entry metadata, raw-data immutability, transparent error tracking via Issues |
 | **LO 2** | **Explain** the importance of a lab notebook *template* and the process of *committing* changes. | [Getting Started](student-guidelines/01-getting-started.md), [Notebook Structure](student-guidelines/02-notebook-structure.md), [Recording Experiments](student-guidelines/03-recording-experiments.md) | Consistent folder layout, meaningful commit messages, timely per-session commits |
 | **LO 3** | **Evaluate** templates to determine features and requirements for several different courses, research projects, and use cases. | [Templates & Evaluation Guide](templates/README.md), [Create a Template Repository](instructor-setup/02-template-repository.md) | Template comparison activity and customized course/project template selection |
 
 ---
 
-## How the GitHub ELN Workflow Works
+## How It Works
+
+1. Your instructor shares a **template** with folders and prompts.
+2. You get your own **notebook repository** (a project folder on GitHub).
+3. You **record** each experiment and add your data.
+4. You **commit and push** to save a time-stamped snapshot.
+5. Your instructor or TA gives **feedback**, and you improve your next entry.
 
 ```mermaid
 flowchart LR
@@ -67,24 +92,13 @@ flowchart LR
     E -.->|Iterative improvement| C
 ```
 
-*Text description of the diagram:* An instructor creates a shared template repository containing standard folders and entry prompts. Each student receives or forks their own notebook repository, records experiments and raw data locally (or via the web), commits and pushes timestamped snapshots to GitHub, and receives structured instructor or TA feedback through GitHub Issues, commit comments, and a rubric — creating a continuous loop of reproducible documentation.
-
----
-
-## 5-Minute Quick Start
-
-> [!TIP]
-> **New to GitHub?** You do **not** need to know how to code to use this resource. Every guide includes step-by-step instructions with beginner-friendly visual options (VS Code, GitHub Web Editor, or GitHub Desktop) alongside optional command-line commands.
-
-1. **Choose your role:** Open the [Student Guidelines](student-guidelines/README.md) or the [Instructor Setup Guide](instructor-setup/README.md).
-2. **Explore and evaluate templates:** Browse [`templates/`](templates/README.md) and review the [worked example entry](templates/example-experiment-entry.md).
-3. **Make your first commit:** Record a sample entry and push your first timestamped snapshot to GitHub.
+*Text description of the diagram:* The steps above form a loop: template, personal notebook, record, commit and push, feedback, then back to recording.
 
 ---
 
 ## Student Pathway
 
-Designed for learners starting from scratch — no prior GitHub or programming experience required.
+Start here if you are new to GitHub. No prior experience is needed.
 
 Begin with the **[Student Guidelines Overview](student-guidelines/README.md)**:
 
@@ -100,7 +114,7 @@ Begin with the **[Student Guidelines Overview](student-guidelines/README.md)**:
 
 ## Instructor Pathway
 
-A repeatable workflow for planning, provisioning, monitoring, and assessing student ELNs in courses or research groups.
+Start here to set up, manage, and grade student notebooks for a course or research group.
 
 Begin with the **[Instructor Setup Overview](instructor-setup/README.md)**:
 
@@ -115,7 +129,7 @@ Begin with the **[Instructor Setup Overview](instructor-setup/README.md)**:
 
 ## Templates & Assessment Tools
 
-All templates are customizable and open-licensed so you can adapt them to introductory labs, Course-based Undergraduate Research Experiences (CUREs), independent research, or computational courses.
+All templates are free to customize for intro labs, course-based research (CUREs), independent research, or computational courses.
 
 Start with the **[Templates & Template Evaluation Guide](templates/README.md)** to compare features across use cases:
 
