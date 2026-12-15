@@ -4,7 +4,7 @@
 
 > **At a Glance**  
 > **Estimated Time:** 15 minutes · **Prerequisites:** Notebook opened in VS Code or your preferred editor  
-> **Aligned Outcomes (LO 1 & LO 2):** Document experiments with reproducible scientific detail, attach raw data properly, and commit timestamped snapshots with meaningful messages.
+> **Learning Outcomes (LO 1 & LO 2):** Document experiments with reproducible scientific detail, attach raw data properly, and commit timestamped snapshots with meaningful messages.
 
 **Every time** you work at the bench or analyze data, create or update an experiment entry. Want to see a finished model before starting? View the **[Worked Example Experiment Entry](../templates/example-experiment-entry.md)**.
 
