@@ -71,7 +71,37 @@ If your instructor adds new lab templates or announcements to the main course re
 
 ---
 
-## Step 5 — Share Access & Submit Entries *(Course-Specific)*
+## Step 5 - Edit your Lab Notebook 
+
+In your forked repository: 
+
+1. Select the folder: Lab Notebook
+
+<img width="965" height="491" alt="Screenshot 2026-12-15 at 4 35 23 PM" src="https://github.com/user-attachments/assets/203d4279-d6a0-45bb-96e6-e9ebe4f5d7cf" />
+
+2. Select the .md file containing the Lab Notebook
+
+<img width="1328" height="414" alt="Screenshot 2026-12-15 at 4 35 45 PM" src="https://github.com/user-attachments/assets/f0c424b0-d3f2-49f0-896c-0e40b0db2c10" />
+
+3. Click on the pencil icon in the upper-right corner; this will take you to the editor
+
+<img width="1337" height="578" alt="Screenshot 2026-12-15 at 4 36 07 PM" src="https://github.com/user-attachments/assets/f8df8909-0327-4dc3-bf19-215fb3e55206" />
+
+4. Edit your Lab Notebook. If you want to preview the edits you made, click on Preview
+
+<img width="1328" height="474" alt="Screenshot 2026-12-15 at 4 36 41 PM" src="https://github.com/user-attachments/assets/d7d8516e-8ccb-4a73-a259-ed919e938383" />
+
+5. Changes are not saved until they are committed; click on the "Commit" button in the upper-right corner
+
+<img width="1335" height="469" alt="Screenshot 2026-12-15 at 4 37 20 PM" src="https://github.com/user-attachments/assets/0493522e-9bad-49a1-9c1e-276e6e2f70ae" />
+
+6. Write a short message of the changes made and then click commit, now the changes will show in your Lab Notebook
+
+<img width="621" height="581" alt="Screenshot 2026-12-15 at 4 38 01 PM" src="https://github.com/user-attachments/assets/701a7604-fbbb-45a9-8b80-c8a19e337f26" />
+
+---
+
+## Step 6 — Share Access & Submit Entries *(Course-Specific)*
 
 - **Since you created a fork of the main repository, you'll have to share access with your instructors:**
   1. Open your repository on GitHub and go to **Settings → Collaborators**.
