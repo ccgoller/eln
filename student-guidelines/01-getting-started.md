@@ -4,7 +4,7 @@
 
 > **At a Glance**  
 > **Estimated Time:** 20–30 minutes · **Prerequisites:** A computer with internet access and your institutional email  
-> ** Outcome (LO 2):** Explain how your local lab notebook connects to GitHub and how the *save → stage → commit → push* workflow preserves your scientific record.
+> ** Learning Outcome (LO 2):** Explain how your local lab notebook connects to GitHub and how the *save → stage → commit → push* workflow preserves your scientific record.
 
 ---
 
