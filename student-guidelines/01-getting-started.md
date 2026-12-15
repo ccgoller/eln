@@ -75,8 +75,8 @@ If your instructor adds new lab templates or announcements to the main course re
 
 - **Since you created a fork of the main repository, you'll have to share access with your instructors:**
   1. Open your repository on GitHub and go to **Settings → Collaborators**.
-  2. Select **Add people** and add your instructor and teaching assistant(s) using the GitHub usernames listed on your course syllabus.
-  3. Set the permission level requested by your instructor (typically **Read** or **Write/Editor** if they leave direct edits).
+  2. Select **Add people** and add your instructor and teaching assistant(s). You can find them by typing their names in the search bar.
+  3. Set the permission level to  **Write/Editor**. If GitHub doesn't allow you to do this, add the instructors and TA as viewers and then change to Write/Editor.
 - **Submitting an entry in your LMS (e.g., Moodle, Canvas, Blackboard):** Open the specific lab entry `.md` file on GitHub, copy its full web URL from your browser's address bar, and paste that link into your course assignment submission.
 
 ---
