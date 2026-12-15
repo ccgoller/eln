@@ -3,7 +3,7 @@
 # 4. Best Practices for Reproducible Lab Notebooks
 
 > **At a Glance**  
-> **Estimated Time:** 10 minutes · **Aligned Outcomes (LO 1, LO 2 & LO 3):** Apply reproducible, FAIR, and accessible documentation habits that make your notebook valuable to your future self, collaborators, and reviewers.
+> **Estimated Time:** 10 minutes · **Learning Outcomes (LO 1, LO 2 & LO 3):** Apply reproducible, FAIR, and accessible documentation habits that make your notebook valuable to your future self, collaborators, and reviewers.
 
 ---
 
