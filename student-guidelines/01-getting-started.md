@@ -4,7 +4,7 @@
 
 > **At a Glance**  
 > **Estimated Time:** 20–30 minutes · **Prerequisites:** A computer with internet access and your institutional email  
-> **Aligned Outcome (LO 2):** Understand how your local lab notebook connects to GitHub and how the *save → stage → commit → push* workflow preserves your scientific record.
+> ** Outcome (LO 2):** Explain how your local lab notebook connects to GitHub and how the *save → stage → commit → push* workflow preserves your scientific record.
 
 ---
 
@@ -260,7 +260,7 @@ Before moving on, confirm you have completed every step:
 - [ ] First commit pushed and visible on GitHub.
 
 > [!TIP]
-> **Check Your Understanding (LO 2):** Can you explain in one sentence the difference between *saving* a file in VS Code, *committing* it, and *pushing* it to GitHub?
+> **Check Your Understanding (LO 2):** Can you **explain** in one sentence the difference between *saving* a file in VS Code, *committing* it, and *pushing* it to GitHub?
 
 ---
 
