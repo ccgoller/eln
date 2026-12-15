@@ -5,7 +5,7 @@
 Welcome! This guide walks you through setting up and maintaining an **Electronic Lab Notebook (ELN)** on GitHub — even if you have never used Git, GitHub, or Markdown before.
 
 > [!NOTE]
-> **Aligned Learning Outcomes:** By completing this pathway, you will be able to:
+> ** Learning Outcomes:** By completing this pathway, you will be able to:
 > - **Describe** how GitHub supports reproducible laboratory documentation (**LO 1**).
 > - **Explain** why templates matter and how the *save → stage → commit → push* workflow creates a timestamped scientific record (**LO 2**).
 > - **Evaluate** notebook templates for your course or research needs (**LO 3**).
@@ -36,7 +36,7 @@ Every lab notebook on GitHub is just a folder of plain-text Markdown (`.md`) fil
 | :--- | :--- | :--- |
 | **VS Code** *(Recommended in guides)* | Most students working on a laptop | Side-by-side Markdown preview, visual Source Control panel, easy file drag-and-drop |
 | **GitHub Desktop** | Visual Git without terminal commands | Simple point-and-click committing, syncing, and history browsing |
-| **GitHub Web Editor** | Quick edits or Chromebook/tablet users | Zero installation required; click the pencil icon on any file on GitHub |
+| **GitHub Web Editor** *(Recommended for ease of use)*| Quick edits or Chromebook/tablet users | Zero installation required; click the pencil icon on any file on GitHub |
 | **Command Line (Terminal)** | Students comfortable with shell commands | Fast, scriptable, works identically across Linux, macOS, and Windows Git Bash |
 
 ---
@@ -60,7 +60,7 @@ Every lab notebook on GitHub is just a folder of plain-text Markdown (`.md`) fil
 - Search the **[FAQ](../FAQ.md)** for error messages and troubleshooting steps.
 - Look at the **[Worked Example Experiment Entry](../templates/example-experiment-entry.md)** if you are unsure how much detail to write.
 - Open a **GitHub Issue** in your notebook repository and tag your instructor or TA.
-- Bring your laptop to lab or office hours.
+- Bring your laptop to lab or office/student hours.
 
 ---
 
