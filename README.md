@@ -11,7 +11,7 @@
 [![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%20Minded-0f766e.svg)](ACCESSIBILITY.md)
 [![Version](https://img.shields.io/badge/Version-3.0-cc0000.svg)](CITATION.md)
 
-> A practical, accessible guide for using GitHub as an **Electronic Lab Notebook (ELN)** in undergraduate courses and research labs — created collaboratively by instructors, teaching assistants, and students at NC State University.
+> A practical, accessible guide for using GitHub as an **Electronic Lab Notebook (ELN)** in undergraduate courses and research labs — created collaboratively by instructors, teaching assistants, and students at NC State University and beyond!
 
 **Authors:**  
 **Carlos C. Goller** — Teaching Professor, Department of Biological Sciences, NC State University, Raleigh, NC  
