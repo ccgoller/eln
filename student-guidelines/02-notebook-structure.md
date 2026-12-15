@@ -4,7 +4,7 @@
 
 > **At a Glance**  
 > **Estimated Time:** 10 minutes · **Prerequisites:** A cloned notebook repository ([Step 1](01-getting-started.md))  
-> **Aligned Outcomes (LO 2 & LO 3):** Explain why predictable folders and templates improve reproducibility, and evaluate how folder structures adapt across courses and projects.
+> **Learning Outcomes (LO 2 & LO 3):** Explain why predictable folders and templates improve reproducibility, and evaluate how folder structures adapt across courses and projects.
 
 ---
 
