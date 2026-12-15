@@ -14,16 +14,14 @@ Before clicking any buttons, take 30 seconds to understand the 4-step rhythm you
 
 ```mermaid
 flowchart LR
-    A["1. Edit & Save<br/>(On your computer)"] --> B["2. Stage (+)<br/>(Pick files to record)"]
+    A["1. Fork<br/>(The class repository)"] --> B["2. Edit (+)<br/>(Files in GitHub)"]
     B --> C["3. Commit<br/>(Timestamped local snapshot<br/>with a message)"]
-    C --> D["4. Push<br/>(Upload snapshot<br/>to GitHub)"]
 ```
 
-*Text description of the diagram:* Working in a GitHub ELN follows four steps: (1) Edit and save your Markdown entry locally on your computer; (2) Stage the modified or newly added files you want to include; (3) Commit them with a brief descriptive message to create a permanent timestamped snapshot; and (4) Push the commit so it is backed up on GitHub and visible to your instructor.
+*Text description of the diagram:* Working in a GitHub ELN follows four steps: (1) Fork the class repository; (2) Edit your files in GitHub; and (3) Commit them with a brief descriptive message to create a permanent timestamped snapshot.
 
 > [!IMPORTANT]
-> **Saving is not the same as pushing!** Pressing `Cmd + S` / `Ctrl + S` only saves to your computer. Your instructor can only see your work after you **Stage**, **Commit**, and **Push** to GitHub.
-
+> **Commit** your changes after editing your document and files; otherwise, they will not be saved or visible to your instructor. 
 ---
 
 ## Step 1 — Create a GitHub Account
@@ -47,20 +45,7 @@ GitHub requires 2FA on most accounts and institutional organizations to protect 
 
 ## Step 3 — Get Your Lab Notebook Repository
 
-Courses set up student notebooks in one of **two ways**. Check your syllabus or ask your instructor which option your course uses:
-
-### Option A — Instructor-Provisioned Repository (GitHub Organization or GitHub Classroom)
-
-*Use this option if your instructor invited you to a GitHub Organization or shared a GitHub Classroom link.*
-
-1. Check your email (or visit [github.com/notifications](https://github.com/notifications)) for an invitation to join your course's GitHub Organization and select **Join**.
-2. Open the organization page shared by your instructor (for example, `github.com/your-course-org`).
-3. Locate your personal notebook repository (commonly named `notebook-your-name`). If you do not see it, notify your instructor.
-4. Proceed directly to **Step 4**.
-
-### Option B — Fork a Shared Course Repository
-
-*Use this option if your instructor shares one main course repository and asks every student to create their own **fork** (personal linked copy).*
+### Fork a Shared Course Repository
 
 1. Open the main course repository shared by your instructor.
 2. In the upper-right corner of the repository page, select **Fork**.
